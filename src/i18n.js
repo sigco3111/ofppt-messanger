@@ -7,6 +7,7 @@ function readInitialLang() {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved && VALID_LANGS.has(saved)) return saved;
+    return "ko";
   } catch {
     // Ignore storage access errors
   }
