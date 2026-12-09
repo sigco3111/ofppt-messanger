@@ -1,5 +1,5 @@
 // Controls HUD, mobile landscape + left joystick manager, language toggle, credit, and desktop cursor/pointer-lock manager for Messenger
-import { isArabic, toggleLang, onLanguageChange, getCreditText, t as trText } from "./i18n.js";
+import { getLang, isArabic, toggleLang, onLanguageChange, getCreditText, t as trText } from "./i18n.js";
 
 const KEY_SVGS = {
   W: `
@@ -489,16 +489,19 @@ export function createControlsManager() {
     </svg>
   `;
 
+  const NEXT_LANG_LABEL = {
+    en: { label: "العربية", dir: "rtl", aria: "تبديل اللغة إلى العربية" },
+    ar: { label: "한국어", dir: "ltr", aria: "Switch language to Korean" },
+    ko: { label: "English", dir: "ltr", aria: "Switch language to English" },
+  };
+
   function refreshLangButton() {
     if (!langBtnEl || !langLabelEl) return;
-    const arabic = isArabic();
-    // On menu: show "العربية" to switch to Arabic, or "English" to switch back
-    langLabelEl.textContent = arabic ? "English" : "العربية";
-    langBtnEl.setAttribute("dir", arabic ? "ltr" : "rtl");
-    langBtnEl.setAttribute(
-      "aria-label",
-      arabic ? "Switch language to English" : "تبديل اللغة إلى العربية",
-    );
+    // On menu: show the next language in the en -> ar -> ko cycle
+    const next = NEXT_LANG_LABEL[getLang()] || NEXT_LANG_LABEL.en;
+    langLabelEl.textContent = next.label;
+    langBtnEl.setAttribute("dir", next.dir);
+    langBtnEl.setAttribute("aria-label", next.aria);
   }
 
   function refreshCredit() {
@@ -634,7 +637,7 @@ export function createControlsManager() {
     const phone = isPhoneDevice();
     const pt = vehicleState.promptType;
     const show = activePlay && !phone && Boolean(pt);
-    const key = `${show}|${pt || ""}|${isArabic() ? "ar" : "en"}`;
+    const key = `${show}|${pt || ""}|${getLang()}`;
     if (!force && key === lastVehicleHudKey) return;
     lastVehicleHudKey = key;
 
@@ -774,7 +777,7 @@ export function createControlsManager() {
     const activePlay = isActiveGameplay();
     const visible = phone && activePlay;
     const { mode, promptType, canInteract, canGlide } = vehicleState;
-    const key = `${visible}|${mode}|${promptType || ""}|${canInteract}|${canGlide}|${isArabic() ? "ar" : "en"}`;
+    const key = `${visible}|${mode}|${promptType || ""}|${canInteract}|${canGlide}|${getLang()}`;
     if (!force && key === lastMobActionsKey) return;
     lastMobActionsKey = key;
 

@@ -142,7 +142,7 @@ html.is-phone-mode #messenger-controls-hud {
   border: 2.5px solid #455762;
   border-radius: 7px;
   box-shadow: 4px 4px 0 #647a87;
-  font-family: "Cairo", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-family: "Cairo", "Noto Sans Arabic", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
   font-size: 15px;
   font-weight: 800;
   line-height: 1.1;
@@ -205,7 +205,7 @@ html.is-phone-mode #messenger-controls-hud {
   border: 2px solid #455762;
   border-radius: 6px;
   box-shadow: 3.5px 3.5px 0 #647a87;
-  font-family: "Cairo", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-family: "Cairo", "Noto Sans Arabic", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
@@ -277,7 +277,7 @@ html.playing-cursor-hidden .side-button {
   border: 2.5px solid #455762;
   border-radius: 8px;
   box-shadow: 4px 4px 0 #647a87;
-  font-family: "Cairo", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-family: "Cairo", "Noto Sans Arabic", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
   font-size: 14px;
   font-weight: 800;
   line-height: 1.25;
@@ -366,7 +366,7 @@ html.is-arabic #messenger-vehicle-hud {
   border: 2.5px solid #455762;
   border-radius: 50%;
   box-shadow: 3.5px 3.5px 0 #647a87;
-  font-family: "Cairo", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-family: "Cairo", "Noto Sans Arabic", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
   font-size: 12px;
   font-weight: 900;
   touch-action: none;

@@ -1,6 +1,6 @@
 /* by abeto - https://abeto.co */
 import { buildOfpptLabCoatGeometry, getOfpptCoatTextures } from "../ofpptOutfit.js";
-import { containsArabic, onLanguageChange, renderArabicTextToCanvas, t as trText } from "../i18n.js";
+import { needsCanvasText, onLanguageChange, renderArabicTextToCanvas, t as trText } from "../i18n.js";
 import {
   extractUfoFromTerrainChunkGeometries,
   stripUfoFromLodChunks,
@@ -43957,7 +43957,7 @@ class meshText extends Mesh {
       const s = this.geometry;
       ze(this, Ni, { ...L(this, Ni), ...i });
       const a = L(this, Ni);
-      if (containsArabic(a.text)) {
+      if (needsCanvasText(a.text)) {
         if (typeof document < "u" && document.fonts && document.fonts.ready) {
           await Promise.race([document.fonts.ready, new Promise((g) => setTimeout(g, 1500))]);
         }
