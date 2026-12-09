@@ -1,6 +1,10 @@
 /* by abeto - https://abeto.co */
 import { buildOfpptLabCoatGeometry, getOfpptCoatTextures } from "../ofpptOutfit.js";
 import { needsCanvasText, onLanguageChange, renderArabicTextToCanvas, t as trText } from "../i18n.js";
+
+// Asset base URL: include the page's directory so the app works under a subpath
+// (e.g. GitHub Pages project site at user.github.io/<repo>/), not only at a domain root.
+const MESSENGER_ASSET_BASE = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, "")}`;
 import {
   extractUfoFromTerrainChunkGeometries,
   stripUfoFromLodChunks,
@@ -30645,7 +30649,7 @@ const un = class un {
       imageBitmap: !0,
     });
     Ye(this, "relativePath", "");
-    Ye(this, "absolutePath", window.location.origin);
+    Ye(this, "absolutePath", MESSENGER_ASSET_BASE);
     Ye(this, "https", window.location.protocol === "https:");
     Ye(this, "crossOriginIsolated", !!window.crossOriginIsolated);
     Ye(this, "userAgent", navigator.userAgent);
@@ -30743,7 +30747,7 @@ const un = class un {
   setRelativePath(e) {
     var i;
     ((this.relativePath = Ee((i = un), tn, ro).call(i, e)),
-      (this.absolutePath = `${window.location.origin}${this.relativePath !== "" ? `/${this.relativePath}` : ""}`));
+      (this.absolutePath = `${MESSENGER_ASSET_BASE}${this.relativePath !== "" ? `/${this.relativePath}` : ""}`));
   }
   syncScreen() {
     Ee(this, di, Aa).call(this);
@@ -31961,7 +31965,7 @@ class workerTask {
       ));
   }));
 function WorkerWrapper$7(r) {
-  return new Worker(`${window.location.origin}/assets/workers/glyphworker.js`, {
+  return new Worker(`${MESSENGER_ASSET_BASE}/assets/workers/glyphworker.js`, {
     name: r == null ? void 0 : r.name,
   });
 }
@@ -32077,7 +32081,7 @@ function setGlyphsPath() {
     (pathIcons = `${client$1.absolutePath}/assets/images/`));
 }
 function WorkerWrapper$6(r) {
-  return new Worker(`${window.location.origin}/assets/workers/dracoworker.js`, {
+  return new Worker(`${MESSENGER_ASSET_BASE}/assets/workers/dracoworker.js`, {
     name: r == null ? void 0 : r.name,
   });
 }
@@ -32142,7 +32146,7 @@ class CustomDRACOLoader {
     return i;
   }));
 function WorkerWrapper$5(r) {
-  return new Worker(`${window.location.origin}/assets/workers/geometryworker.js`, {
+  return new Worker(`${MESSENGER_ASSET_BASE}/assets/workers/geometryworker.js`, {
     name: r == null ? void 0 : r.name,
   });
 }
@@ -32343,7 +32347,7 @@ function createSkin(r, e) {
   return (s.forEach((l) => o.add(a.bones[l])), o.bind(a), o.normalizeSkinWeights(), o);
 }
 function WorkerWrapper$4(r) {
-  return new Worker(`${window.location.origin}/assets/workers/msdfworker.js`, {
+  return new Worker(`${MESSENGER_ASSET_BASE}/assets/workers/msdfworker.js`, {
     name: r == null ? void 0 : r.name,
   });
 }
@@ -33634,7 +33638,7 @@ function parseColorSpace(r) {
         NoColorSpace);
 }
 function WorkerWrapper$3(r) {
-  return new Worker(`${window.location.origin}/assets/workers/bitmapworker.js`, {
+  return new Worker(`${MESSENGER_ASSET_BASE}/assets/workers/bitmapworker.js`, {
     name: r == null ? void 0 : r.name,
   });
 }
@@ -33713,7 +33717,7 @@ function createCurvesTexture(r, e, i) {
   );
 }
 function WorkerWrapper$2(r) {
-  return new Worker(`${window.location.origin}/assets/workers/exrworker.js`, {
+  return new Worker(`${MESSENGER_ASSET_BASE}/assets/workers/exrworker.js`, {
     name: r == null ? void 0 : r.name,
   });
 }
@@ -50972,7 +50976,7 @@ function acceleratedMeshRaycast(r, e) {
   } else origMeshRaycastFunc.call(this, r, e);
 }
 function WorkerWrapper$1(r) {
-  return new Worker(`${window.location.origin}/assets/workers/collisionworker.js`, {
+  return new Worker(`${MESSENGER_ASSET_BASE}/assets/workers/collisionworker.js`, {
     name: r == null ? void 0 : r.name,
   });
 }
@@ -51393,7 +51397,7 @@ const la = class la {
   (sr = new WeakMap()));
 let collisionPhysics = la;
 function WorkerWrapper(r) {
-  return new Worker(`${window.location.origin}/assets/workers/charactergeoworker.js`, {
+  return new Worker(`${MESSENGER_ASSET_BASE}/assets/workers/charactergeoworker.js`, {
     name: r == null ? void 0 : r.name,
   });
 }
