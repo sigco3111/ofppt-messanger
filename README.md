@@ -66,14 +66,14 @@
 
 아래 이미지는 원본 저장소 README의 **원작 자료**입니다. (한국어판 실행 캡처는 추후 추가 예정)
 
+### 지형과 탈것 물리
+![Vehicle Kinematics](docs/images/screenshot-3.png)
+
 ### 게임플레이와 탈것
 ![Messenger Island Overview](docs/images/screenshot-1.png)
 
 ### 탐험과 환경
 ![World Exploration](docs/images/screenshot-2.png)
-
-### 지형과 탈것 물리
-![Vehicle Kinematics](docs/images/screenshot-3.png)
 
 ---
 
